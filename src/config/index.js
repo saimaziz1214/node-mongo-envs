@@ -22,9 +22,14 @@ if (missing.length) {
   throw new Error(`Missing variables in .env.${env}: ${missing.join(', ')}`);
 }
 
+const port = Number(process.env.PORT);
+if (!Number.isInteger(port) || port <= 0) {
+  throw new Error(`Invalid PORT "${process.env.PORT}" in .env.${env}: must be a positive integer`);
+}
+
 const config = Object.freeze({
   env,
-  port: Number(process.env.PORT),
+  port,
   mongoUri: process.env.MONGO_URI,
 });
 
