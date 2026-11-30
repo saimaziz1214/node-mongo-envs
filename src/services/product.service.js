@@ -19,3 +19,5 @@ export const updateProduct = async (id, data) =>
   );
 
 export const deleteProduct = async (id) => ensureFound(await Product.findByIdAndDelete(id), id);
+
+export const countProducts = () => Product.countDocuments();

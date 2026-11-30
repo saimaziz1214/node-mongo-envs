@@ -20,3 +20,7 @@ export async function remove(req, res) {
   await productService.deleteProduct(req.params.id);
   res.status(204).end();
 }
+
+export async function count(req, res) {
+  res.json({ count: await productService.countProducts() });
+}
