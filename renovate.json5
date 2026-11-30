@@ -1,0 +1,59 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+
+  // Who to notify: PRs are assigned to you and labelled
+  "assignees": ["saimaziz1214"],
+  "labels": ["dependencies"],
+
+  // PR limits: at most 5 open Renovate PRs, only on Monday mornings
+  "prConcurrentLimit": 5,
+  "schedule": ["before 6am on Monday"],
+
+  // Keep major bumps in their own PR (they may have breaking changes)
+  "separateMajorMinor": true,
+
+  // Every matching rule applies; later rules override earlier ones
+  "packageRules": [
+    // 1. Production deps, minor + patch: grouped into one PR
+    {
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchDepTypes": ["dependencies"],
+      "groupName": "production dependencies (minor + patch)",
+      "groupSlug": "prod-minor-patch"
+    },
+    // 2. Production deps, major: separate PR, needs manual review
+    {
+      "matchUpdateTypes": ["major"],
+      "matchDepTypes": ["dependencies"],
+      "labels": ["dependencies", "major-update"],
+      "addLabels": ["needs-review"],
+      "prPriority": 5
+    },
+    // 3. Dev deps, minor + patch: automerge once CI passes
+    {
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "dev dependencies (minor + patch)",
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true
+    },
+    // 4. GitHub Actions versions: grouped and automerged
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions",
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true
+    }
+  ],
+
+  // Commits follow conventional commits
+  "commitMessagePrefix": "chore(deps):",
+  "commitMessageAction": "update",
+
+  // Issue listing all pending updates
+  "dependencyDashboard": true,
+  "dependencyDashboardTitle": "🤖 Renovate Dependency Dashboard"
+}
